@@ -374,7 +374,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div id="review-list" class="flex flex-col gap-3"></div>
       <div class="flex items-center justify-between pt-4 border-t border-light-outline-variant">
         <button type="button" onclick="backToSurvey()" class="px-5 py-2.5 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-lg" data-i18n="btnEditAnswers">Edit Answers</button>
-        <button type="button" onclick="submitSurvey()" class="px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container" data-i18n="btnSubmitSurvey">Submit Survey</button>
+        <p style="width:100%;font-size:13px">By tapping Submit, you agree that your answers are saved by the PoshanSetu team. Children need a parent’s or teacher’s permission.</p>
+<button type="button" onclick="submitSurvey()" class="px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container" data-i18n="btnSubmitSurvey">Submit Survey</button>
       </div>
     </section>
 
@@ -627,7 +628,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('section-survey').hidden = false;
     }
 
-    function submitSurvey() {
+    const SHEET_URL = 'https://script.google.com/macros/s/AKfycby2RQU-Kowj_5RRGO95wjpRWuASGjg0AoSFPPiCdOYsF-e839NrOggJPYTnmheEdf5pTQ/exec';
+    let sending = false;
+
+    async function submitSurvey() {
+      if (sending) return;
+      sending = true;
+      const picked = document.querySelector('input[name="category"]:checked');
+      const data = new URLSearchParams({
+        'Participant ID': activePid,
+        'Survey': currentMode,
+        'Category': picked ? picked.value : '',
+        'Age Group': activeAgeGroup,
+        'Institution': document.getElementById('inst-input').value,
+        'Language': currentLang
+      });
+      QUESTION_BANK[activeAgeGroup].forEach(q => {
+        data.append(q.id + ': ' + q.en, answers[q.id] !== undefined ? q.optsEn[answers[q.id]] : '');
+      });
+      try {
+        await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: data });
+      } catch (e) {
+        sending = false;
+        alert('Could not send. Check your internet and tap Submit again.');
+        return;
+      }
+      sending = false;
       document.getElementById('section-review').hidden = true;
       document.getElementById('section-confirm').hidden = false;
       document.getElementById('confirm-title').textContent = currentMode === 'post'
