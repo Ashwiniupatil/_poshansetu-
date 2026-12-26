@@ -426,6 +426,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       ]
     };
 
+
+    const EXTRA = {"Young": [{"id": "N1", "scored": true, "en": "Which is good for strong bones?", "kn": "ಬಲವಾದ ಮೂಳೆಗಳಿಗೆ ಯಾವುದು ಒಳ್ಳೆಯದು?", "optsEn": ["Milk and ragi", "Candy", "Soft drinks"], "optsKn": ["ಹಾಲು ಮತ್ತು ರಾಗಿ", "ಮಿಠಾಯಿ", "ತಂಪು ಪಾನೀಯ"]}, {"id": "N2", "scored": true, "en": "What should you do before eating?", "kn": "ಊಟಕ್ಕೆ ಮೊದಲು ಏನು ಮಾಡಬೇಕು?", "optsEn": ["Wash hands with soap", "Play in mud", "Nothing"], "optsKn": ["ಸಾಬೂನಿನಿಂದ ಕೈ ತೊಳೆಯುವುದು", "ಮಣ್ಣಿನಲ್ಲಿ ಆಡುವುದು", "ಏನೂ ಇಲ್ಲ"]}, {"id": "N3", "scored": true, "en": "Which food helps us grow?", "kn": "ಬೆಳವಣಿಗೆಗೆ ಯಾವ ಆಹಾರ ಸಹಕಾರಿ?", "optsEn": ["Dal and eggs", "Chips", "Chocolate"], "optsKn": ["ಬೇಳೆ ಮತ್ತು ಮೊಟ್ಟೆ", "ಚಿಪ್ಸ್", "ಚಾಕೊಲೇಟ್"]}, {"id": "N4", "scored": true, "en": "Which is the best drink when thirsty?", "kn": "ಬಾಯಾರಿಕೆಯಾದಾಗ ಉತ್ತಮ ಪಾನೀಯ ಯಾವುದು?", "optsEn": ["Clean water", "Cola", "Packaged juice"], "optsKn": ["ಶುದ್ಧ ನೀರು", "ಕೋಲಾ", "ಪ್ಯಾಕೆಟ್ ಜ್ಯೂಸ್"]}], "Youth": [{"id": "N5", "scored": true, "en": "Which is a good source of calcium?", "kn": "ಕ್ಯಾಲ್ಸಿಯಂನ ಉತ್ತಮ ಮೂಲ ಯಾವುದು?", "optsEn": ["Curd and ragi", "Sugar", "Soda"], "optsKn": ["ಮೊಸರು ಮತ್ತು ರಾಗಿ", "ಸಕ್ಕರೆ", "ಸೋಡಾ"]}, {"id": "N6", "scored": true, "en": "Why should we not skip breakfast?", "kn": "ಬೆಳಗಿನ ಉಪಾಹಾರ ಏಕೆ ತಪ್ಪಿಸಬಾರದು?", "optsEn": ["It gives energy to focus", "It increases thirst", "It has no use"], "optsKn": ["ಏಕಾಗ್ರತೆಗೆ ಶಕ್ತಿ ನೀಡುತ್ತದೆ", "ಬಾಯಾರಿಕೆ ಹೆಚ್ಚಿಸುತ್ತದೆ", "ಉಪಯೋಗವಿಲ್ಲ"]}, {"id": "N7", "scored": true, "en": "Which drink reduces iron absorption if taken with meals?", "kn": "ಊಟದ ಜೊತೆ ಯಾವ ಪಾನೀಯ ಕಬ್ಬಿಣ ಹೀರಿಕೆಯನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ?", "optsEn": ["Tea or coffee", "Lemon water", "Plain water"], "optsKn": ["ಚಹಾ ಅಥವಾ ಕಾಫಿ", "ನಿಂಬೆ ನೀರು", "ಸಾದಾ ನೀರು"]}, {"id": "N8", "scored": true, "en": "Which vitamin do we get from sunlight?", "kn": "ಸೂರ್ಯನ ಬೆಳಕಿನಿಂದ ಯಾವ ವಿಟಮಿನ್ ಸಿಗುತ್ತದೆ?", "optsEn": ["Vitamin D", "Vitamin C", "Vitamin B12"], "optsKn": ["ವಿಟಮಿನ್ ಡಿ", "ವಿಟಮಿನ್ ಸಿ", "ವಿಟಮಿನ್ ಬಿ12"]}], "Middle Age": [{"id": "N9", "scored": true, "en": "Which salt is recommended for cooking?", "kn": "ಅಡುಗೆಗೆ ಯಾವ ಉಪ್ಪು ಉತ್ತಮ?", "optsEn": ["Iodised salt in small amounts", "Lots of rock salt", "Extra salt"], "optsKn": ["ಸ್ವಲ್ಪ ಅಯೋಡಿನ್ ಯುಕ್ತ ಉಪ್ಪು", "ಹೆಚ್ಚು ಕಲ್ಲುಪ್ಪು", "ಅಧಿಕ ಉಪ್ಪು"]}, {"id": "N10", "scored": true, "en": "How should vegetables be washed and cut?", "kn": "ತರಕಾರಿಗಳನ್ನು ಹೇಗೆ ತೊಳೆದು ಕತ್ತರಿಸಬೇಕು?", "optsEn": ["Wash first, then cut", "Cut first, then soak", "No need to wash"], "optsKn": ["ಮೊದಲು ತೊಳೆದು ನಂತರ ಕತ್ತರಿಸಿ", "ಕತ್ತರಿಸಿ ನೆನೆಸಿ", "ತೊಳೆಯುವುದು ಬೇಡ"]}, {"id": "N11", "scored": true, "en": "Which food is rich in fibre?", "kn": "ನಾರಿನಂಶ ಹೆಚ್ಚಿರುವ ಆಹಾರ ಯಾವುದು?", "optsEn": ["Whole grains and vegetables", "Maida snacks", "Sweets"], "optsKn": ["ಧಾನ್ಯಗಳು ಮತ್ತು ತರಕಾರಿ", "ಮೈದಾ ತಿಂಡಿ", "ಸಿಹಿತಿಂಡಿ"]}, {"id": "N12", "scored": true, "en": "From what age should a baby get other foods along with breast milk?", "kn": "ಮಗುವಿಗೆ ಎದೆಹಾಲಿನ ಜೊತೆ ಇತರ ಆಹಾರ ಯಾವಾಗ ಆರಂಭಿಸಬೇಕು?", "optsEn": ["After 6 months", "After 2 months", "After 2 years"], "optsKn": ["6 ತಿಂಗಳ ನಂತರ", "2 ತಿಂಗಳ ನಂತರ", "2 ವರ್ಷದ ನಂತರ"]}], "Old Age": [{"id": "N13", "scored": true, "en": "Which helps prevent constipation?", "kn": "ಮಲಬದ್ಧತೆ ತಡೆಯಲು ಯಾವುದು ಸಹಕಾರಿ?", "optsEn": ["Fibre foods and water", "Only white bread", "Fried snacks"], "optsKn": ["ನಾರಿನ ಆಹಾರ ಮತ್ತು ನೀರು", "ಬಿಳಿ ಬ್ರೆಡ್ ಮಾತ್ರ", "ಕರಿದ ತಿಂಡಿ"]}, {"id": "N14", "scored": true, "en": "Which should be limited for healthy blood pressure?", "kn": "ರಕ್ತದೊತ್ತಡಕ್ಕಾಗಿ ಯಾವುದನ್ನು ಮಿತಗೊಳಿಸಬೇಕು?", "optsEn": ["Salt and pickles", "Fresh vegetables", "Fruit"], "optsKn": ["ಉಪ್ಪು ಮತ್ತು ಉಪ್ಪಿನಕಾಯಿ", "ತಾಜಾ ತರಕಾರಿ", "ಹಣ್ಣು"]}, {"id": "N15", "scored": true, "en": "Which is a soft protein-rich food?", "kn": "ಮೃದುವಾದ ಪ್ರೋಟೀನ್ ಆಹಾರ ಯಾವುದು?", "optsEn": ["Cooked dal", "Sugar candy", "Fried papad"], "optsKn": ["ಬೇಯಿಸಿದ ಬೇಳೆ", "ಕಲ್ಲುಸಕ್ಕರೆ", "ಕರಿದ ಹಪ್ಪಳ"]}, {"id": "N16", "scored": true, "en": "How should meals be eaten in older age?", "kn": "ಹಿರಿಯರು ಹೇಗೆ ಊಟ ಮಾಡಬೇಕು?", "optsEn": ["Small meals at regular times", "One heavy meal", "Skip dinner daily"], "optsKn": ["ನಿಯಮಿತವಾಗಿ ಸಣ್ಣ ಊಟ", "ಒಂದೇ ಭಾರಿ ಊಟ", "ರಾತ್ರಿ ಊಟ ಬಿಡುವುದು"]}]};
+    let activeList = [];
+    const mix = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+    function loadRecord(pid) { try { return JSON.parse(localStorage.getItem('ps_' + pid)); } catch (e) { return null; } }
+    function buildList(used) {
+      const all = QUESTION_BANK[activeAgeGroup].concat(EXTRA[activeAgeGroup]);
+      const scored = all.filter(q => q.scored);
+      const fresh = scored.filter(q => !used.includes(q.id));
+      activeList = mix(fresh).slice(0, 3).concat(all.filter(q => !q.scored)).map(q => {
+        const order = q.scored ? mix(q.optsEn.map((o, i) => i)) : q.optsEn.map((o, i) => i);
+        return Object.assign({}, q, { optsEn: order.map(i => q.optsEn[i]), optsKn: order.map(i => q.optsKn[i]) });
+      });
+    }
     let currentLang = 'en';
     let currentMode = 'baseline';
     let activeAgeGroup = 'Youth';
@@ -534,6 +548,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       activeAgeGroup = ageRadio.value;
       const rand = Math.floor(1000 + Math.random() * 9000);
       activePid = 'PS-2026-' + rand;
+      buildList([]);
+      try { localStorage.setItem('ps_' + activePid, JSON.stringify({ age: activeAgeGroup, used: activeList.map(q => q.id) })); } catch (e) {}
       answers = {};
       currentQIdx = 0;
 
@@ -549,7 +565,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const val = document.getElementById('post-pid-input').value.trim();
       if (!val) return;
       activePid = val;
-      activeAgeGroup = 'Youth';
+      const rec = loadRecord(val);
+      if (rec) activeAgeGroup = rec.age;
+      else {
+        const groups = ['Young', 'Youth', 'Middle Age', 'Old Age'];
+        const n = prompt('Which age group did you choose before?\n1 = Young, 2 = Youth, 3 = Middle Age, 4 = Old Age');
+        if (!groups[n - 1]) return;
+        activeAgeGroup = groups[n - 1];
+      }
+      buildList(rec ? rec.used : QUESTION_BANK[activeAgeGroup].map(q => q.id));
       answers = {};
       currentQIdx = 0;
       document.getElementById('display-pid').textContent = activePid;
@@ -561,7 +585,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function renderQuestion() {
-      const list = QUESTION_BANK[activeAgeGroup];
+      const list = activeList;
       const q = list[currentQIdx];
       document.getElementById('survey-step-label').textContent = (currentLang === 'kn' ? 'ಪ್ರಶ್ನೆ ' : 'Question ') + (currentQIdx + 1) + (currentLang === 'kn' ? ' / ' : ' of ') + list.length;
       document.getElementById('q-type-badge').textContent = q.scored
@@ -598,7 +622,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function nextQuestion() {
-      const list = QUESTION_BANK[activeAgeGroup];
+      const list = activeList;
       if (currentQIdx < list.length - 1) {
         currentQIdx++;
         renderQuestion();
@@ -610,7 +634,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function renderReview() {
-      const list = QUESTION_BANK[activeAgeGroup];
+      const list = activeList;
       const container = document.getElementById('review-list');
       container.innerHTML = '';
       list.forEach((q, idx) => {
@@ -643,7 +667,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         'Institution': document.getElementById('inst-input').value,
         'Language': currentLang
       });
-      QUESTION_BANK[activeAgeGroup].forEach(q => {
+      activeList.forEach(q => {
         data.append(q.id + ': ' + q.en, answers[q.id] !== undefined ? q.optsEn[answers[q.id]] : '');
       });
       try {
